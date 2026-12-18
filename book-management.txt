@@ -1,0 +1,7 @@
+BOOK MANAGEMENT FEATURE 
+The library system allows librarians to:
+- Add new books.
+- Update book details.
+- Remove books.
+- Check book availability.
+- Search books by title,author or ISBN.
