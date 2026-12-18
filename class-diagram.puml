@@ -1,0 +1,55 @@
+@startuml
+
+class Book {
+  - ISBN: String
+  - title: String
+  - author: String
+  - category: String
+  - availability: Boolean
+  + searchBook()
+  + updateBook()
+}
+
+class Member {
+  - memberID: int
+  - name: String
+  - email: String
+  + borrowBook()
+  + returnBook()
+  + reserveBook()
+}
+
+class Librarian {
+  - staffID: int
+  - name: String
+  + addBook()
+  + manageMembers()
+}
+
+class Administrator {
+  - adminID: int
+  - username: String
+  + manageUsers()
+  + updateSettings()
+}
+
+class Loan {
+  - loanID: int
+  - borrowDate: Date
+  - dueDate: Date
+  + calculateFine()
+}
+
+class Fine {
+  - fineID: int
+  - amount: double
+  + payFine()
+}
+
+Member "1" -- "0..*" Loan
+Book "1" -- "0..*" Loan
+Loan "1" -- "0..1" Fine
+Librarian ..> Book
+Administrator ..> Member
+
+@enduml
