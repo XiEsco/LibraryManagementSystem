@@ -1,0 +1,32 @@
+@startuml
+left to right direction
+
+actor Member
+actor Librarian
+actor Administrator
+
+rectangle "Library Management System" {
+  usecase "Search Books" as UC1
+  usecase "Borrow Book" as UC2
+  usecase "Return Book" as UC3
+  usecase "Reserve Book" as UC4
+  usecase "Pay Fine" as UC5
+  usecase "Manage Books" as UC6
+  usecase "Manage Members" as UC7
+  usecase "Generate Reports" as UC8
+  usecase "Manage Users" as UC9
+}
+
+Member --> UC1
+Member --> UC2
+Member --> UC3
+Member --> UC4
+Member --> UC5
+
+Librarian --> UC6
+Librarian --> UC7
+Librarian --> UC8
+
+Administrator --> UC9
+
+@enduml
